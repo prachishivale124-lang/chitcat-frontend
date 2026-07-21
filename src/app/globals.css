@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-outfit: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  
+  --color-rose-soft: #FADADD;
+  --color-pink-blush: #F8C8DC;
+  --color-cherry-blossom: #FFB6C1;
+  --color-lavender-pink: #F9D5E5;
+  --color-peach: #FFDAB9;
+  --color-cream: #FFFDD0;
+  --color-gold-light: #D4AF37;
+  
+  --color-plum-deep: #301934;
+  --color-rose-black: #190f14;
+  --color-berry-dark: #420C20;
+  
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --animate-shimmer: shimmer 1.5s infinite;
+  --keyframes-shimmer: {
+    0% { transform: translateX(-100%) }
+    100% { transform: translateX(100%) }
+  };
+}
+
+:root {
+  --background: #FFFDD0; /* Cream */
+  --foreground: #190f14; /* Rose Black */
+  --surface: #ffffff;
+  --surface-foreground: #190f14;
+  --primary: #F8C8DC; /* Blush Pink */
+  --primary-foreground: #190f14;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #190f14; /* Rose Black */
+    --foreground: #FFFDD0; /* Cream */
+    --surface: #301934; /* Deep Plum */
+    --surface-foreground: #FADADD; /* Soft Rose */
+    --primary: #420C20; /* Dark Berry */
+    --primary-foreground: #FFB6C1; /* Cherry Blossom */
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
+
+.glass {
+  @apply bg-white/30 dark:bg-black/30 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-lg rounded-2xl;
+}
+
+.glass-card {
+  @apply bg-white/30 dark:bg-black/30 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-lg rounded-2xl hover:shadow-xl transition-all duration-300;
+}
+
