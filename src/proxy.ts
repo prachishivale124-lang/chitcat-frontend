@@ -7,7 +7,7 @@ const PROTECTED_ROUTES = ["/dashboard"];
 // Routes that should redirect to dashboard if already authenticated
 const AUTH_ROUTES = ["/auth/login", "/auth/signup"];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Check for access_token cookie (set as httpOnly by backend)
